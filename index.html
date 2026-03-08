@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PWAStudentBudgetTracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D998C7">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1></h1>
+<h3>Spending Limit:</h3>
+<input type="number" id="budgetInput" placeholder="Add amount:" class="no-arrows">
+<button onclick="setBudget()">Save</button>
+<h3>Expenses:</h3>
+<input type="text" id="expenseName" placeholder="Add expenses:">
+<input type="number" id="expenseAmount" placeholder="Amount:" class="no-arrows">
+<button onclick="addExpense()">Add</button>
+<h3>Lists:</h3>
+<ul id="expenseList"></ul>
+<div class="summary">
+<div class="summary-item">
+<h3>Amount:</h3>
+<p>₱<span id="budget">0</span></p>
+</div>
+<div class="summary-item">
+<h3>Expenses:</h3>
+<p>₱<span id="total">0</span></p>
+</div>
+<div class="summary-item">
+<h3>Balance:</h3>
+<p>₱<span id="balance">0</span></p>
+</div>
+</div>
+<button onclick="clearAll()">Clear</button>
+</div>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker registered"))
+    .catch(err => console.error("Service Worker failed:", err));
+}
+</script>
+</body>
+</html>
